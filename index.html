@@ -3,130 +3,62 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#080d18">
 <title>MATEFORGE — Chess Puzzle</title>
 <style>
-:root{
-  --bg:#080d18;--panel:#111b2d;--panel2:#17243a;
-  --gold:#d9ad55;--gold2:#f5d995;--text:#f5f1e8;
-  --muted:#8d9ab0;--light:#ead9b9;--dark:#98724d;
-}
+:root{--bg:#080d18;--panel:#111b2d;--gold:#d9ad55;--gold2:#f5d995;--text:#f5f1e8;--muted:#8d9ab0;--light:#ead9b9;--dark:#98724d}
 *{box-sizing:border-box}
-body{
-  margin:0;background:
-  radial-gradient(ellipse at 50% -20%,#263754 0%,transparent 55%),var(--bg);
-  color:var(--text);font-family:system-ui,-apple-system,Arial,sans-serif;
-  min-height:100vh;
-}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263754,transparent 55%),var(--bg);color:var(--text);font-family:system-ui,Arial,sans-serif;min-height:100vh}
 button{font:inherit;cursor:pointer}
 .app{max-width:650px;margin:auto;padding:18px 15px 35px}
 header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
 .brand{display:flex;align-items:center;gap:11px}
-.logo{
- width:43px;height:43px;border:1px solid var(--gold);
- border-radius:13px;display:grid;place-items:center;
- color:var(--gold2);font-size:27px;
- background:linear-gradient(145deg,#25334b,#101827);
- box-shadow:0 0 20px #d9ad5520;
-}
+.logo{width:43px;height:43px;border:1px solid var(--gold);border-radius:13px;display:grid;place-items:center;color:var(--gold2);font-size:27px;background:linear-gradient(145deg,#25334b,#101827)}
 .brand h1{font-size:21px;letter-spacing:3px;margin:0;color:var(--gold2)}
 .brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:2px}
-.coins{
- background:linear-gradient(135deg,#26334a,#111b2c);
- border:1px solid #8f713f;border-radius:30px;padding:9px 14px;
- color:var(--gold2);font-weight:800;font-size:14px;
-}
+.coins{background:linear-gradient(135deg,#26334a,#111b2c);border:1px solid #8f713f;border-radius:30px;padding:9px 14px;color:var(--gold2);font-weight:800;font-size:14px}
 .coins span{color:var(--gold);margin-right:5px}
 .hero{text-align:center;margin:14px 0 20px}
 .eyebrow{color:var(--gold);font-size:10px;letter-spacing:3px;font-weight:800}
-.hero h2{font-size:27px;margin:7px 0 4px;letter-spacing:1px}
+.hero h2{font-size:27px;margin:7px 0 4px}
 .hero p{color:var(--muted);font-size:12px;margin:0}
-.card{
- background:linear-gradient(145deg,#17243a,#101827);
- border:1px solid #293750;border-radius:19px;padding:15px;
- box-shadow:0 15px 40px #0005;
-}
+.card{background:linear-gradient(145deg,#17243a,#101827);border:1px solid #293750;border-radius:19px;padding:15px;box-shadow:0 15px 40px #0005}
 .levelbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
 .levelname{font-weight:800;font-size:14px}
 .levelname small{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-top:3px}
 .progress{width:100px;height:5px;border-radius:9px;background:#29364a;overflow:hidden}
 .progress i{display:block;width:2%;height:100%;background:var(--gold)}
 .board-wrap{width:100%;max-width:440px;margin:auto}
-.board{
- display:grid;grid-template-columns:repeat(4,1fr);
- border:5px solid #443323;border-radius:5px;overflow:hidden;
- box-shadow:0 12px 25px #0008;
-}
-.square{
- aspect-ratio:1;position:relative;display:grid;place-items:center;
- border:0;padding:0;min-width:0;
-}
-.square.light{background:var(--light)}
-.square.dark{background:var(--dark)}
+.board{display:grid;grid-template-columns:repeat(4,1fr);border:5px solid #443323;border-radius:5px;overflow:hidden;box-shadow:0 12px 25px #0008}
+.square{aspect-ratio:1;position:relative;display:grid;place-items:center;border:0;padding:0;min-width:0}
+.square.light{background:var(--light)}.square.dark{background:var(--dark)}
 .square.selected{box-shadow:inset 0 0 0 5px #e7bd54}
-.square.target:after{
- content:"";position:absolute;width:25%;height:25%;
- border-radius:50%;background:#2d8b58b8;
-}
+.square.target:after{content:"";position:absolute;width:25%;height:25%;border-radius:50%;background:#2d8b58c9}
 .square.hole{background:#080d18!important}
-.coord{
- position:absolute;font-size:9px;font-weight:800;
- color:#382a1c;left:4px;top:2px;opacity:.8;z-index:2;
-}
-.piece{width:78%;height:82%;filter:drop-shadow(0 4px 2px #0007);z-index:1}
-.square:active{filter:brightness(1.12)}
-.status{
- margin:15px 0 12px;text-align:center;
- padding:12px;border-radius:12px;background:#0c1422;
- border:1px solid #29364b;font-size:13px;font-weight:700;
-}
+.square.last{box-shadow:inset 0 0 0 4px #d9ad5580}
+.coord{position:absolute;font-size:9px;font-weight:800;color:#382a1c;left:4px;top:2px;opacity:.8;z-index:2;pointer-events:none}
+.piece{width:78%;height:82%;filter:drop-shadow(0 4px 2px #0007);z-index:1;pointer-events:none}
+.status{margin:15px 0 12px;text-align:center;padding:12px;border-radius:12px;background:#0c1422;border:1px solid #29364b;font-size:13px;font-weight:700}
 .status small{display:block;color:var(--muted);font-weight:400;font-size:11px;margin-top:4px}
 .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.btn{
- border:1px solid #53617a;background:#1b2940;color:var(--text);
- border-radius:11px;padding:11px 7px;font-size:12px;font-weight:750;
-}
-.btn.primary{
- background:linear-gradient(135deg,#f0cf82,#b98736);
- border:0;color:#211707;
-}
+.btn{border:1px solid #53617a;background:#1b2940;color:var(--text);border-radius:11px;padding:11px 7px;font-size:12px;font-weight:750}
+.btn.primary{background:linear-gradient(135deg,#f0cf82,#b98736);border:0;color:#211707}
 .btn:disabled{opacity:.35;cursor:not-allowed}
 .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}
-.menu button{
- background:#111b2c;border:1px solid #2b3a51;color:#e8dfce;
- border-radius:13px;padding:13px 5px;font-size:12px;font-weight:750;
-}
+.menu button{background:#111b2c;border:1px solid #2b3a51;color:#e8dfce;border-radius:13px;padding:13px 5px;font-size:12px;font-weight:750}
 .menu button span{display:block;font-size:20px;margin-bottom:5px}
-.section{margin-top:16px}
-.section h3{font-size:13px;margin:0 0 10px;color:var(--gold2)}
-.info{
- color:var(--muted);font-size:11px;line-height:1.7;
- background:#0d1523;border-radius:12px;padding:12px;
-}
-.overlay{
- position:fixed;inset:0;background:#000b;display:none;
- align-items:center;justify-content:center;padding:20px;z-index:10;
-}
-.modal{
- width:100%;max-width:390px;background:#142035;
- border:1px solid #80653d;border-radius:19px;padding:20px;
- box-shadow:0 20px 60px #000b;
-}
+.section{margin-top:16px}.section h3{font-size:13px;margin:0 0 10px;color:var(--gold2)}
+.info{color:var(--muted);font-size:11px;line-height:1.7;background:#0d1523;border-radius:12px;padding:12px}
+.overlay{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
+.modal{width:100%;max-width:390px;background:#142035;border:1px solid #80653d;border-radius:19px;padding:20px;box-shadow:0 20px 60px #000b}
 .modal h2{margin:0 0 6px;color:var(--gold2);font-size:20px}
 .modal p{color:var(--muted);font-size:12px;line-height:1.6}
 .modal-list{display:grid;gap:8px;margin-top:15px}
-.modal-list button{
- background:#1d2b42;color:white;border:1px solid #34435c;
- border-radius:10px;padding:12px;text-align:left;
-}
+.modal-list button{background:#1d2b42;color:white;border:1px solid #34435c;border-radius:10px;padding:12px;text-align:left}
 .close{margin-top:13px;width:100%}
 footer{text-align:center;color:#56647b;font-size:10px;margin:22px 0}
-@media(max-width:380px){
- .app{padding:13px 10px}
- .hero h2{font-size:23px}
- .card{padding:10px}
-}
+@media(max-width:380px){.app{padding:13px 10px}.hero h2{font-size:23px}.card{padding:10px}}
 </style>
 </head>
 <body>
@@ -147,19 +79,11 @@ footer{text-align:center;color:#56647b;font-size:10px;margin:22px 0}
 
 <div class="card">
  <div class="levelbar">
-  <div class="levelname">PUZZLE 001 <small>Beginner · Demo puzzle</small></div>
+  <div class="levelname">PUZZLE 001 <small>Beginner · Mate in 1</small></div>
   <div><div class="progress"><i></i></div><small style="color:#8d9ab0;font-size:9px">1 / 1000 planned</small></div>
  </div>
-
- <div class="board-wrap">
-  <div class="board" id="board"></div>
- </div>
-
- <div class="status" id="status">
-  Find the winning move.
-  <small>Select your white queen, then choose a destination.</small>
- </div>
-
+ <div class="board-wrap"><div class="board" id="board"></div></div>
+ <div class="status" id="status">Find the winning move.<small>Select your white queen and find checkmate.</small></div>
  <div class="actions">
   <button class="btn" id="undo">↶ Undo</button>
   <button class="btn primary" id="hint">✦ Hint · 10</button>
@@ -172,14 +96,10 @@ footer{text-align:center;color:#56647b;font-size:10px;margin:22px 0}
  <button onclick="openPanel('shop')"><span>◆</span>SHOP</button>
  <button onclick="randomPuzzle()"><span>⤨</span>RANDOM</button>
 </div>
-
 <div class="section">
  <h3>YOUR JOURNEY</h3>
- <div class="info" id="journey">
-  Complete puzzles to earn coins and unlock new challenges. Your progress is saved on this device.
- </div>
+ <div class="info" id="journey">Complete puzzles to earn coins and unlock new challenges. Your progress is saved on this device.</div>
 </div>
-
 <footer>MATEFORGE · CHESS PUZZLE EXPERIENCE</footer>
 </div>
 
@@ -194,6 +114,20 @@ footer{text-align:center;color:#56647b;font-size:10px;margin:22px 0}
 
 <script>
 const $=id=>document.getElementById(id);
+const COLS=4,ROWS=6,HOLES=["B5"];
+const initial={B4:"K",C4:"Q",D6:"k"};
+const goalFrom="C4",goalTo="C5";
+
+let boardState={...initial};
+let selected=null,history=[],won=false,hintShown=false,lastMove=null;
+
+let data;
+try{
+ data=JSON.parse(localStorage.getItem("mateforgeData"))||{};
+}catch(e){data={};}
+data.coins=Number.isFinite(data.coins)?data.coins:120;
+data.completed=Array.isArray(data.completed)?data.completed:[];
+data.hints=Number.isFinite(data.hints)?data.hints:0;
 
 const pieceArt={
  K:`<path d="M43 12h14v7h8v9h-8v7H43v-7h-8v-9h8z"/><path d="M30 43q20-9 40 0l-5 13H35z"/><path d="M37 55h26l7 18H30z"/><path d="M25 74h50l7 10H18z"/>`,
@@ -205,55 +139,162 @@ const pieceArt={
 };
 
 function pieceSVG(type,color){
- const white=color==="w";
- const grad=white?"whiteGold":"blackGold";
+ const white=color==="w",id="g"+type+color;
  return `<svg class="piece" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
- <defs>
- <linearGradient id="${grad}" x1="0" y1="0" x2="1" y2="1">
- <stop offset="0" stop-color="${white?"#ffffff":"#667080"}"/>
- <stop offset=".35" stop-color="${white?"#e9e3d5":"#303b4c"}"/>
- <stop offset=".7" stop-color="${white?"#aaa18f":"#111927"}"/>
+ <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">
+ <stop stop-color="${white?"#fff":"#667080"}"/>
+ <stop offset=".4" stop-color="${white?"#e9e3d5":"#303b4c"}"/>
+ <stop offset=".75" stop-color="${white?"#aaa18f":"#111927"}"/>
  <stop offset="1" stop-color="${white?"#fff8e7":"#647083"}"/>
- </linearGradient>
- <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
- <stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
- </linearGradient>
- </defs>
- <g fill="url(#${grad})" stroke="${white?"#817968":"#080d17"}" stroke-width="2.2" stroke-linejoin="round">
- ${pieceArt[type]}
- </g>
- <path d="M30 78h39" stroke="url(#shine)" stroke-width="2" opacity=".8"/>
+ </linearGradient></defs>
+ <g fill="url(#${id})" stroke="${white?"#817968":"#080d17"}" stroke-width="2.2" stroke-linejoin="round">${pieceArt[type]}</g>
  </svg>`;
 }
 
-const initial={
- "A1":"K","B3":"Q","D6":"k","C6":"r"
-};
-const hole="B5";
-const goalFrom="B3",goalTo="D5";
-let boardState={...initial};
-let selected=null,history=[],won=false,hintShown=false;
-let data=JSON.parse(localStorage.getItem("mateforgeData")||'{"coins":120,"completed":[],"hints":0}');
 function save(){
  localStorage.setItem("mateforgeData",JSON.stringify(data));
  $("coins").textContent=data.coins;
- $("journey").textContent=`${data.completed.length} puzzle completed · ${data.hints} hints used · Your progress is saved on this device.`;
+ $("journey").textContent=`${data.completed.length} puzzle completed · ${data.hints} hints used · Progress saved on this device.`;
 }
-function coords(c,r){return String.fromCharCode(65+c)+(r+1)}
+
+function squareName(c,r){return String.fromCharCode(65+c)+(r+1)}
+function inside(c,r){return c>=0&&c<COLS&&r>=0&&r<ROWS}
+function parse(s){return [s.charCodeAt(0)-65,Number(s.slice(1))-1]}
+function colorOf(p){return p===p.toUpperCase()?"w":"b"}
+function enemy(color){return color==="w"?"b":"w"}
+function isHole(s){return HOLES.includes(s)}
+function clone(s){return {...s}}
+
+function clearPath(from,to,state){
+ const [x1,y1]=parse(from),[x2,y2]=parse(to);
+ const dx=Math.sign(x2-x1),dy=Math.sign(y2-y1);
+ let x=x1+dx,y=y1+dy;
+ while(x!==x2||y!==y2){
+  const s=squareName(x,y);
+  if(isHole(s)||state[s])return false;
+  x+=dx;y+=dy;
+ }
+ return true;
+}
+
+function pseudoMoves(from,state){
+ const p=state[from];if(!p)return [];
+ const color=colorOf(p),type=p.toUpperCase();
+ const [x,y]=parse(from),out=[];
+ function add(nx,ny){
+  if(!inside(nx,ny))return;
+  const to=squareName(nx,ny);
+  if(isHole(to))return;
+  const target=state[to];
+  if(target&&colorOf(target)===color)return;
+  if(target&&target.toUpperCase()==="K")return;
+  out.push(to);
+ }
+ if(type==="K"){
+  for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)
+   if(dx||dy)add(x+dx,y+dy);
+ }
+ if(type==="N"){
+  for(const [dx,dy] of [[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]])add(x+dx,y+dy);
+ }
+ if(type==="P"){
+  const d=color==="w"?1:-1;
+  if(inside(x,y+d)&&!state[squareName(x,y+d)]&&!isHole(squareName(x,y+d))){
+   out.push(squareName(x,y+d));
+   const start=color==="w"?1:ROWS-2;
+   if(y===start&&!state[squareName(x,y+2*d)]&&!isHole(squareName(x,y+2*d)))out.push(squareName(x,y+2*d));
+  }
+  for(const dx of [-1,1]){
+   const nx=x+dx,ny=y+d;
+   if(inside(nx,ny)){
+    const to=squareName(nx,ny);
+    if(state[to]&&colorOf(state[to])!==color&&state[to].toUpperCase()!=="K")out.push(to);
+   }
+  }
+ }
+ if(["R","B","Q"].includes(type)){
+  const dirs=[];
+  if(["R","Q"].includes(type))dirs.push([1,0],[-1,0],[0,1],[0,-1]);
+  if(["B","Q"].includes(type))dirs.push([1,1],[1,-1],[-1,1],[-1,-1]);
+  for(const [dx,dy] of dirs){
+   let nx=x+dx,ny=y+dy;
+   while(inside(nx,ny)){
+    const to=squareName(nx,ny);
+    if(isHole(to))break;
+    if(state[to]){
+     if(colorOf(state[to])!==color&&state[to].toUpperCase()!=="K")out.push(to);
+     break;
+    }
+    out.push(to);nx+=dx;ny+=dy;
+   }
+  }
+ }
+ return out;
+}
+
+function attacked(target,by,state){
+ const [tx,ty]=parse(target);
+ for(const from in state){
+  const p=state[from];if(colorOf(p)!==by)continue;
+  const type=p.toUpperCase(),[x,y]=parse(from),dx=tx-x,dy=ty-y;
+  if(type==="P"&&Math.abs(dx)===1&&dy===(by==="w"?1:-1))return true;
+  if(type==="K"&&Math.max(Math.abs(dx),Math.abs(dy))===1)return true;
+  if(type==="N"&&Math.abs(dx)*Math.abs(dy)===2)return true;
+  if(type==="R"&&(dx===0||dy===0)&&clearPath(from,target,state))return true;
+  if(type==="B"&&Math.abs(dx)===Math.abs(dy)&&dx!==0&&clearPath(from,target,state))return true;
+  if(type==="Q"&&((dx===0||dy===0||Math.abs(dx)===Math.abs(dy))&&(dx!==0||dy!==0))&&clearPath(from,target,state))return true;
+ }
+ return false;
+}
+
+function inCheck(color,state){
+ const king=Object.keys(state).find(s=>state[s]===(color==="w"?"K":"k"));
+ if(!king)return true;
+ return attacked(king,enemy(color),state);
+}
+
+function makeMove(state,from,to){
+ const next=clone(state);
+ const p=next[from];delete next[from];
+ next[to]=p;
+ if(p==="P"&&to.endsWith(String(ROWS)))next[to]="Q";
+ if(p==="p"&&to.endsWith("1"))next[to]="q";
+ return next;
+}
+
+function legalMoves(from,state){
+ const p=state[from];if(!p)return [];
+ const color=colorOf(p);
+ return pseudoMoves(from,state).filter(to=>!inCheck(color,makeMove(state,from,to)));
+}
+
+function allLegal(color,state){
+ const result=[];
+ for(const from in state){
+  if(colorOf(state[from])===color)
+   for(const to of legalMoves(from,state))result.push({from,to});
+ }
+ return result;
+}
+
+function isMate(color,state){
+ return inCheck(color,state)&&allLegal(color,state).length===0;
+}
+
 function render(){
  const root=$("board");root.innerHTML="";
- for(let r=5;r>=0;r--){
-  for(let c=0;c<4;c++){
-   const name=coords(c,r),el=document.createElement("button");
+ root.style.gridTemplateColumns=`repeat(${COLS},1fr)`;
+ const targets=selected?legalMoves(selected,boardState):[];
+ for(let r=ROWS-1;r>=0;r--){
+  for(let c=0;c<COLS;c++){
+   const name=squareName(c,r),el=document.createElement("button");
    el.className="square "+((r+c)%2?"dark":"light");
-   if(name===hole){el.classList.add("hole");el.disabled=true;root.appendChild(el);continue}
+   if(isHole(name)){el.classList.add("hole");el.disabled=true;root.appendChild(el);continue}
    if(selected===name)el.classList.add("selected");
-   if(hintShown&&name===goalTo)el.classList.add("target");
+   if(targets.includes(name))el.classList.add("target");
+   if(lastMove&&(lastMove.from===name||lastMove.to===name))el.classList.add("last");
    const piece=boardState[name];
-   if(piece){
-    const white=piece===piece.toUpperCase();
-    el.innerHTML=pieceSVG(piece.toUpperCase(),white?"w":"b");
-   }else if(hintShown&&name===goalTo){el.classList.add("target")}
+   if(piece)el.innerHTML=pieceSVG(piece.toUpperCase(),colorOf(piece));
    if(c===0)el.insertAdjacentHTML("beforeend",`<span class="coord">${r+1}</span>`);
    if(r===0)el.insertAdjacentHTML("beforeend",`<span class="coord" style="left:auto;right:4px;top:auto;bottom:2px">${String.fromCharCode(65+c)}</span>`);
    el.onclick=()=>squareClick(name);
@@ -262,54 +303,76 @@ function render(){
  }
  $("undo").disabled=history.length===0||won;
 }
+
+function setStatus(main,sub){
+ $("status").innerHTML=main+(sub?`<small>${sub}</small>`:"");
+}
+
 function squareClick(name){
  if(won)return;
  const piece=boardState[name];
- if(selected===null){
-  if(piece&&piece===piece.toUpperCase()){selected=name;render()}
+ if(!selected){
+  if(piece&&colorOf(piece)==="w"){
+   selected=name;render();
+   const moves=legalMoves(name,boardState);
+   setStatus("Piece selected.",moves.length?`${moves.length} legal move(s) available.`:"No legal moves.");
+  }
   return;
  }
- if(name===selected){selected=null;render();return}
- if(piece&&piece===piece.toUpperCase()){selected=name;render();return}
+ if(name===selected){selected=null;render();setStatus("Selection cancelled.","Choose a piece.");return}
+ if(piece&&colorOf(piece)==="w"){selected=name;render();return}
+ const moves=legalMoves(selected,boardState);
+ if(!moves.includes(name)){
+  selected=null;render();setStatus("Illegal move.","Choose a highlighted legal destination.");
+  return;
+ }
  const from=selected;
- if(from===goalFrom&&name===goalTo){
-  history.push({...boardState});boardState[name]=boardState[from];delete boardState[from];
-  selected=null;won=true;hintShown=false;
+ history.push({state:clone(boardState),lastMove:lastMove});
+ boardState=makeMove(boardState,from,name);
+ lastMove={from,to:name};selected=null;hintShown=false;
+
+ if(isMate("b",boardState)){
+  won=true;
   if(!data.completed.includes(1)){data.completed.push(1);data.coins+=20}
   save();render();
-  $("status").innerHTML="✦ PUZZLE SOLVED!<small>Excellent move. You earned 20 coins.</small>";
+  setStatus("✦ CHECKMATE! PUZZLE SOLVED!","Excellent move. You earned 20 coins.");
   return;
  }
- $("status").innerHTML="Not the winning move yet.<small>Try another destination, or use a hint.</small>";
- selected=null;render();
-}
-function resetPuzzle(){
- boardState={...initial};selected=null;history=[];won=false;hintShown=false;
- $("status").innerHTML='Find the winning move.<small>Select your white queen, then choose a destination.</small>';
  render();
+ if(inCheck("b",boardState))setStatus("CHECK!","The black king is under attack, but it is not checkmate.");
+ else setStatus("Legal move.","That move is legal, but it is not checkmate. Try again.");
 }
+
+function resetPuzzle(){
+ boardState=clone(initial);selected=null;history=[];won=false;hintShown=false;lastMove=null;
+ render();
+ setStatus("Find the winning move.","Select your white queen and find checkmate.");
+}
+
 $("reset").onclick=resetPuzzle;
 $("undo").onclick=()=>{
  if(!history.length||won)return;
- boardState={...history.pop()};selected=null;render();
- $("status").innerHTML="Move undone.<small>Try again.</small>";
+ const old=history.pop();boardState=old.state;lastMove=old.lastMove;selected=null;
+ render();setStatus("Move undone.","Try again.");
 };
+
 $("hint").onclick=()=>{
  if(won)return;
  if(!hintShown){
-  if(data.coins<10){$("status").innerHTML="Not enough coins.<small>Complete a puzzle to earn more coins.</small>";return}
+  if(data.coins<10){setStatus("Not enough coins.","Complete a puzzle to earn more coins.");return}
   data.coins-=10;data.hints++;save();
  }
  hintShown=true;render();
- $("status").innerHTML="Hint: move your queen from B3 to D5.<small>Follow the highlighted destination.</small>";
+ setStatus("Hint: C4 → C5.","Move your queen one square forward.");
 };
+
 function openPanel(which){
  const title=$("modalTitle"),txt=$("modalText"),list=$("modalList");
  list.innerHTML="";
  if(which==="levels"){
   title.textContent="LEVEL ARCHIVE";
-  txt.textContent="Your puzzle journey. More levels will be added as they are created and tested.";
-  list.innerHTML=`<button onclick="closePanel();resetPuzzle()">✓ Level 001 — Demo puzzle · Play</button><button disabled>🔒 Level 002 — Coming soon</button><button disabled>🔒 Level 003 — Coming soon</button>`;
+  txt.textContent="Your puzzle journey. More levels will be added after testing.";
+  list.innerHTML=`<button onclick="closePanel();resetPuzzle()">✓ Level 001 — Mate in 1 · Play</button><button disabled>🔒 Level 002 — Coming soon</button><button disabled>🔒 Level 003 — Coming soon</button>`;
  }else{
   title.textContent="MATEFORGE SHOP";
   txt.textContent="Use your earned coins to reveal a puzzle hint.";
@@ -318,16 +381,14 @@ function openPanel(which){
  $("overlay").style.display="flex";
 }
 function closePanel(){$("overlay").style.display="none"}
-function buyHint(){
- closePanel();$("hint").click();
-}
+function buyHint(){closePanel();$("hint").click()}
 function randomPuzzle(){
  resetPuzzle();
- $("status").innerHTML="Demo puzzle loaded.<small>More random puzzles will arrive with future levels.</small>";
+ setStatus("Puzzle 001 loaded.","More random puzzles will arrive with future levels.");
 }
 $("overlay").addEventListener("click",e=>{if(e.target===$("overlay"))closePanel()});
+
 save();render();
 </script>
 </body>
 </html>
-
