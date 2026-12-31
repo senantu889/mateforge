@@ -390,5 +390,31 @@ $("overlay").addEventListener("click",e=>{if(e.target===$("overlay"))closePanel(
 
 save();render();
 </script>
+<script>
+let menunggu=false;
+const klikAsli=squareClick;
+squareClick=function(name){
+  if(menunggu)return;
+  const jumlah=history.length;
+  klikAsli(name);
+  if(history.length>jumlah&&!won){
+    menunggu=true;
+    setTimeout(()=>{
+      if(history.length>jumlah){
+        const lama=history.pop();
+        boardState=lama.state; lastMove=lama.lastMove;
+        render(); setStatus("Belum skakmat.","Coba lagi.");
+      }
+      menunggu=false;
+    },900);
+  }
+};
+const petunjukAsli=$("hint").onclick;
+$("hint").onclick=()=>{petunjukAsli(); if(hintShown&&!won){selected=goalFrom; render();}};
+const gerakAsli=pseudoMoves;
+pseudoMoves=(from,state)=>gerakAsli(from,state).filter(to=>!isHole(to));
+document.querySelector('[onclick="randomPuzzle()"]').style.display="none";
+document.querySelector(".progress+small").textContent="1 / 1";
+</script>
 </body>
 </html>
